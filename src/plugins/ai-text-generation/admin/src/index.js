@@ -1,6 +1,7 @@
 import { prefixPluginTranslations } from '@strapi/helper-plugin';
 import pluginPkg from '../../package.json';
 import pluginId from './pluginId';
+import EditViewAiPanel from './components/EditViewAiPanel';
 import PluginIcon from './components/PluginIcon';
 
 
@@ -75,7 +76,12 @@ export default {
     });
   },
 
-  bootstrap(app) {},
+  bootstrap(app) {
+    app.injectContentManagerComponent('editView', 'right-links', {
+      name: 'ai-text-generation-edit-view-panel',
+      Component: EditViewAiPanel,
+    });
+  },
   async registerTrads({ locales }) {
     const importedTrads = await Promise.all(
       locales.map((locale) => {
